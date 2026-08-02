@@ -33,6 +33,7 @@ export const employeesApi = {
   get: (id) => api.get(`/employees/${id}`).then((r) => r.data),
   create: (data) => api.post("/employees", data).then((r) => r.data),
   update: (id, data) => api.put(`/employees/${id}`, data).then((r) => r.data),
+  delete: (id) => api.delete(`/employees/${id}`),
 };
 
 export const attendanceApi = {

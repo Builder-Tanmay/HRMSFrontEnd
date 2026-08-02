@@ -4,6 +4,7 @@ import Layout from "../../components/Layout";
 import { Card, Button, Field, Modal, Loader, EmptyState, StatusBadge, Alert } from "../../components/ui";
 import { employeesApi, errMsg } from "../../lib/api";
 
+
 const emptyForm = { name: "", email: "", password: "", phone: "", department: "", designation: "", dateOfJoining: "", role: "EMPLOYEE" };
 
 export default function HrEmployees() {
@@ -49,6 +50,15 @@ export default function HrEmployees() {
       setSaving(false);
     }
   };
+  const handleDelete = async (id) => {
+  if (!window.confirm('Delete this employee? This also removes their attendance and leave history.')) return;
+  try {
+    await employeesApi.delete(id);   // ← fixed: matches the import
+    load(search);
+  } catch (err) {
+    alert(errMsg(err, "Could not delete employee."));  // reuse your existing errMsg helper too
+  }
+};
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -83,6 +93,7 @@ export default function HrEmployees() {
                   <td><StatusBadge status={emp.role} /></td>
                   <td>
                     <Button variant="ghost" size="sm" onClick={() => openEdit(emp)}><Pencil size={13} /> Edit</Button>
+                    <button className="btn btn-danger btn-sm m-1" onClick={() => handleDelete(emp.id)}>Delete</button>
                   </td>
                 </tr>
               ))}

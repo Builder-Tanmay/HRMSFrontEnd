@@ -12,7 +12,14 @@ export default function EmpAttendance() {
   const load = () => attendanceApi.me().then(setRows).catch(() => setRows(false));
   useEffect(() => { load(); }, []);
 
-  const today = rows && rows.find((r) => r.date === new Date().toISOString().slice(0, 10));
+ const getLocalDateString = () => {
+  const d = new Date();
+  const offset = d.getTimezoneOffset();
+  const local = new Date(d.getTime() - offset * 60000);
+  return local.toISOString().slice(0, 10);
+};
+
+const today = rows && rows.find((r) => r.date === getLocalDateString());
 
   const handle = async (fn) => {
     setBusy(true);
