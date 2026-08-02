@@ -53,10 +53,10 @@ export default function HrEmployees() {
   const handleDelete = async (id) => {
   if (!window.confirm('Delete this employee? This also removes their attendance and leave history.')) return;
   try {
-    await employeesApi.delete(id);   // ← fixed: matches the import
+    await employeesApi.delete(id);   
     load(search);
   } catch (err) {
-    alert(errMsg(err, "Could not delete employee."));  // reuse your existing errMsg helper too
+    alert(errMsg(err, "Could not delete employee.")); 
   }
 };
 

@@ -19,7 +19,7 @@ export default function EmpAttendance() {
   return local.toISOString().slice(0, 10);
 };
 
-const today = rows && rows.find((r) => r.date === getLocalDateString());
+const today = rows && rows.find((r) => r.date === getLocalDateString()); 
 
   const handle = async (fn) => {
     setBusy(true);
